@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hot100 速通 — 算法教学系统</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Monaco Editor -->
+  <link rel="stylesheet" data-name="vs/editor/editor.main" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/editor/editor.main.css">
+  <!-- marked.js for MD rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- highlight.js for code blocks -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left panel: problem + chapter nav -->
+    <div class="panel panel-left" id="panel-left">
+      <div class="topbar">
+        <span class="topbar-title">📘 Hot100</span>
+        <select class="topbar-select" id="chapter-select">
+          <option value="">加载中...</option>
+        </select>
+      </div>
+      <div class="problem-content" id="problem-content">
+        <p style="color: var(--text-muted); text-align: center; margin-top: 40px;">
+          选择一个题目开始学习
+        </p>
+      </div>
+    </div>
+
+    <!-- Center panel: code editor -->
+    <div class="panel panel-center" id="panel-center">
+      <div class="topbar">
+        <span class="topbar-title" id="current-problem">选择题目</span>
+        <div style="display: flex; gap: 8px; margin-left: auto;">
+          <button class="btn btn-reset" onclick="resetCode()">↺ 重置</button>
+          <button class="btn btn-run" onclick="runCode()">▶ 运行</button>
+          <button class="btn btn-submit" onclick="submitCode()">✓ 提交</button>
+        </div>
+      </div>
+      <div class="editor-container" id="editor-container"></div>
+    </div>
+
+    <!-- Right panel: results + AI teaching -->
+    <div class="panel panel-right" id="panel-right">
+      <div class="topbar">
+        <span class="topbar-title">📊 结果 & 指导</span>
+      </div>
+      <div style="padding: 12px;" id="result-area">
+        <p style="color: var(--text-muted); text-align: center; margin-top: 40px;">
+          提交代码后查看测试结果
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS modules (loaded in order) -->
+  <script src="assets/js/chapters.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/judge.js"></script>
+  <script src="assets/js/editor.js"></script>
+  <script src="assets/js/markdown.js"></script>
+  <script src="assets/js/ai-tutor.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

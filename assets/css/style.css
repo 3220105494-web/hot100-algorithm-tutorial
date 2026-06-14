@@ -1,0 +1,233 @@
+/* assets/css/style.css */
+:root {
+  --bg-primary: #0a0e27;
+  --bg-secondary: #0f172a;
+  --bg-code: #020617;
+  --bg-card: #1e293b;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-blue: #38bdf8;
+  --accent-green: #34d399;
+  --accent-amber: #f59e0b;
+  --accent-red: #ef4444;
+  --accent-purple: #a78bfa;
+  --border: #1e293b;
+  --radius: 8px;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Three-panel layout */
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+
+.panel {
+  height: 100vh;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+
+.panel-left {
+  width: 25%;
+  background: var(--bg-secondary);
+}
+
+.panel-center {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-right {
+  width: 35%;
+  background: var(--bg-secondary);
+}
+
+/* Top bar */
+.topbar {
+  height: 48px;
+  background: var(--bg-code);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+}
+
+.topbar-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent-blue);
+}
+
+.topbar-select {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Problem content area */
+.problem-content {
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.problem-content h2 { font-size: 20px; margin-bottom: 8px; }
+.problem-content h3 { font-size: 15px; margin: 16px 0 8px; color: var(--accent-blue); }
+.problem-content code {
+  background: var(--bg-code);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.problem-content pre {
+  background: var(--bg-code);
+  padding: 12px;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  margin: 8px 0;
+  border: 1px solid var(--border);
+}
+
+/* Editor area */
+.editor-header {
+  height: 36px;
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.editor-lang {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.btn {
+  padding: 6px 16px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-run {
+  background: var(--accent-blue);
+  color: #000;
+}
+
+.btn-submit {
+  background: var(--accent-green);
+  color: #000;
+}
+
+.btn-reset {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn:hover { opacity: 0.85; }
+
+.editor-container {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Result panel */
+.result-panel {
+  padding: 12px;
+}
+
+.result-status {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.result-pass {
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: var(--accent-green);
+}
+
+.result-fail {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--accent-red);
+}
+
+/* AI Tutor cards */
+.tutor-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 8px;
+}
+
+.tutor-card h4 {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: var(--accent-amber);
+}
+
+.tutor-code-block {
+  background: var(--bg-code);
+  padding: 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  border-left: 3px solid var(--accent-blue);
+  margin: 8px 0;
+}
+
+/* Progress bar */
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 8px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-green);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+/* Difficulty tags */
+.tag-easy { color: var(--accent-green); }
+.tag-medium { color: var(--accent-amber); }
+.tag-hard { color: var(--accent-red); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
