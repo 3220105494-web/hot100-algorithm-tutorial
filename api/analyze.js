@@ -1,5 +1,5 @@
 // api/analyze.js — Vercel Serverless Function
-// Receives user code + test results → Calls Claude API → Returns teaching guidance
+// Receives user code + test results → Calls DeepSeek API → Returns teaching guidance
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -17,7 +17,7 @@ export default async function handler(req, res) {
       return res.json({ level: 'pass', message: '全部测试通过！' });
     }
 
-    const analysis = await analyzeWithClaude(code, problem, failedTests, testResults.length);
+    const analysis = await analyzeWithDeepSeek(code, problem, failedTests, testResults.length);
     return res.json(analysis);
   } catch (error) {
     console.error('Analysis error:', error);
@@ -31,22 +31,23 @@ export default async function handler(req, res) {
   }
 }
 
-async function analyzeWithClaude(code, problem, failedTests, totalTests) {
-  if (!process.env.ANTHROPIC_API_KEY) {
+async function analyzeWithDeepSeek(code, problem, failedTests, totalTests) {
+  const apiKey = process.env.DEEPSEEK_API_KEY;
+
+  if (!apiKey) {
     const firstFail = failedTests[0];
     return {
       level: 'local',
       analysis: `测试用例 ${firstFail.index + 1} 失败`,
       detail: `输入: ${JSON.stringify(firstFail.input)}\n期望: ${JSON.stringify(firstFail.expected)}\n实际: ${JSON.stringify(firstFail.actual)}`,
       error: firstFail.error || '',
-      hint: '（需要配置 ANTHROPIC_API_KEY 环境变量以启用 AI 深度分析）'
+      hint: '（需要配置 DEEPSEEK_API_KEY 环境变量以启用 AI 深度分析）'
     };
   }
 
-  const Anthropic = require('@anthropic-ai/sdk');
-  const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const systemPrompt = `你是一个算法教学助手。你的目标是引导学生自己发现并修复错误，而不是直接给答案。用中文回复。只返回 JSON，不要其他内容。`;
 
-  const prompt = `你是一位算法教学助手，正在指导一位正在做 LeetCode 题目的学生。
+  const userPrompt = `你是一位算法教学助手，正在指导一位正在做 LeetCode 题目的学生。
 
 ## 题目信息
 - 标题: ${problem.title || '未知'}
@@ -85,14 +86,29 @@ ${failedTests[0].error ? `- 错误信息: ${failedTests[0].error}` : ''}
   "引导方向": "修改思路的提示，不给完整代码"
 }`;
 
-  const msg = await anthropic.messages.create({
-    model: 'claude-sonnet-4-6',
-    max_tokens: 800,
-    system: '你是一个算法教学助手。你的目标是引导学生自己发现并修复错误，而不是直接给答案。用中文回复。只返回 JSON，不要其他内容。',
-    messages: [{ role: 'user', content: prompt }]
+  const resp = await fetch('https://api.deepseek.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({
+      model: 'deepseek-chat',
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userPrompt }
+      ],
+      max_tokens: 800,
+      temperature: 0.3
+    })
   });
 
-  const text = msg.content[0].text;
+  if (!resp.ok) {
+    throw new Error(`DeepSeek API error: ${resp.status} ${await resp.text()}`);
+  }
+
+  const data = await resp.json();
+  const text = data.choices?.[0]?.message?.content || '';
   const jsonMatch = text.match(/\{[\s\S]*\}/);
   const analysis = jsonMatch ? JSON.parse(jsonMatch[0]) : {};
 

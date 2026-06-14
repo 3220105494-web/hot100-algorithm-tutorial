@@ -1,6 +1,11 @@
 // assets/js/ai-tutor.js
+// ============================================================
+// CONFIG: 改为你的 Vercel 部署 URL
+// 部署 api/ 文件夹到 Vercel 后，把下面的 URL 换成你的实际地址
+// 例如: 'https://hot100-analyzer.vercel.app/api/analyze'
+// ============================================================
 const AITutor = {
-  API_URL: '/api/analyze',
+  API_URL: 'https://YOUR_VERCEL_APP.vercel.app/api/analyze',
 
   async analyze(code, problemMeta, testResults) {
     const failedTests = testResults.filter(r => !r.passed);
