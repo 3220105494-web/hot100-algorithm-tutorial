@@ -1,0 +1,22 @@
+{
+  "title": "LeetCode Hot 100 速通教程",
+  "description": "16个题型分类，80+道经典算法题，从入门到面试速通",
+  "chapters": [
+    { "id": "01-hash", "title": "哈希", "order": 1, "count": 3 },
+    { "id": "02-two-pointers", "title": "双指针", "order": 2, "count": 4 },
+    { "id": "03-sliding-window", "title": "滑动窗口", "order": 3, "count": 5 },
+    { "id": "04-array", "title": "普通数组", "order": 4, "count": 5 },
+    { "id": "05-matrix", "title": "矩阵", "order": 5, "count": 4 },
+    { "id": "06-linked-list", "title": "链表", "order": 6, "count": 12 },
+    { "id": "07-binary-tree", "title": "二叉树", "order": 7, "count": 14 },
+    { "id": "08-graph", "title": "图论", "order": 8, "count": 4 },
+    { "id": "09-backtracking", "title": "回溯", "order": 9, "count": 7 },
+    { "id": "10-binary-search", "title": "二分查找", "order": 10, "count": 5 },
+    { "id": "11-stack", "title": "栈", "order": 11, "count": 5 },
+    { "id": "12-heap", "title": "堆", "order": 12, "count": 3 },
+    { "id": "13-greedy", "title": "贪心算法", "order": 13, "count": 4 },
+    { "id": "14-dp", "title": "动态规划", "order": 14, "count": 10 },
+    { "id": "15-multi-dp", "title": "多维动态规划", "order": 15, "count": 4 },
+    { "id": "16-tricks", "title": "技巧", "order": 16, "count": 5 }
+  ]
+}

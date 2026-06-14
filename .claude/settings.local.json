@@ -5,7 +5,8 @@
       "Read(//c/Users/78428/Desktop/hot100速成/**)",
       "Bash(python -c ' *)",
       "Bash(bash \"C:\\\\Users\\\\78428\\\\.claude\\\\plugins\\\\cache\\\\claude-plugins-official\\\\superpowers\\\\5.1.0\\\\skills\\\\brainstorming\\\\scripts\\\\start-server.sh\" --project-dir \"c:\\\\Users\\\\78428\\\\Desktop\\\\hot100速成\")",
-      "mcp__filesystem__read_text_file"
+      "mcp__filesystem__read_text_file",
+      "Bash(cd \"/c/Users/78428/Desktop/hot100速成\" && find content -name \"*.md\" -o -name \"*.json\" | sort)"
     ]
   }
 }

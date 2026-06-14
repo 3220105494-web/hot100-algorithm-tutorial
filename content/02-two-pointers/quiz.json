@@ -1,0 +1,58 @@
+{
+  "chapterId": "02-two-pointers",
+  "title": "双指针章末检验",
+  "description": "完成以下 3 道题来检验你是否掌握了双指针的核心技巧。每题包含完整测试用例。",
+  "questions": [
+    {
+      "id": "two-sum-ii",
+      "title": "两数之和 II - 输入有序数组",
+      "difficulty": "medium",
+      "leetcode": 167,
+      "template": "function twoSum(numbers, target) {\n  // numbers 是一个已按升序排列的整数数组\n  // 返回两个索引（从 1 开始计数），满足 numbers[index1] + numbers[index2] === target\n}",
+      "description": "给你一个下标从 **1 开始** 的整数数组 `numbers`，该数组已按**非递减顺序排列**。请你找出两个数，使它们的和等于目标数 `target`。返回这两个数的索引（从 1 开始）。你可以假设只有一个答案，且不能重复使用同一个元素。",
+      "testCases": [
+        { "input": [[2, 7, 11, 15], 9], "expected": [1, 2] },
+        { "input": [[2, 3, 4], 6], "expected": [1, 3] },
+        { "input": [[-1, 0], -1], "expected": [1, 2] },
+        { "input": [[1, 2, 3, 4, 4, 9, 56, 90], 8], "expected": [4, 5] }
+      ],
+      "hint": "想想本章学习的对撞指针：left 从 0 开始，right 从末尾开始。如果 numbers[left] + numbers[right] < target，说明和太小了，应该移动哪个指针？如果和太大了呢？",
+      "solutionPattern": "左右对撞指针",
+      "relatedProblem": "01-move-zeroes"
+    },
+    {
+      "id": "valid-palindrome",
+      "title": "验证回文串",
+      "difficulty": "easy",
+      "leetcode": 125,
+      "template": "function isPalindrome(s) {\n  // s 是一个字符串，只考虑字母和数字字符，忽略大小写\n  // 如果 s 是回文串返回 true，否则返回 false\n}",
+      "description": "给定一个字符串 `s`，验证它是否是回文串。只考虑字母和数字字符，忽略字母的大小写。**空字符串定义为有效的回文串**。",
+      "testCases": [
+        { "input": ["A man, a plan, a canal: Panama"], "expected": true },
+        { "input": ["race a car"], "expected": false },
+        { "input": [" "], "expected": true },
+        { "input": ["0P"], "expected": false }
+      ],
+      "hint": "左右指针从两端向中间移动。遇到非字母数字字符就跳过（left++ 或 right--）。比较时将字符统一转为小写。注意：charCodeAt 或正则可以用来判断字符类型。",
+      "solutionPattern": "左右对撞指针",
+      "relatedProblem": "02-container-with-most-water"
+    },
+    {
+      "id": "remove-duplicates",
+      "title": "删除排序数组中的重复项",
+      "difficulty": "easy",
+      "leetcode": 26,
+      "template": "function removeDuplicates(nums) {\n  // nums 是一个升序排列的数组\n  // 原地删除重复元素，使每个元素只出现一次\n  // 返回新数组的长度\n}",
+      "description": "给你一个**升序排列**的数组 `nums`，请你**原地**删除重复出现的元素，使每个元素只出现一次，返回删除后数组的新长度。不要使用额外的数组空间。",
+      "testCases": [
+        { "input": [[1, 1, 2]], "expected": 2 },
+        { "input": [[0, 0, 1, 1, 1, 2, 2, 3, 3, 4]], "expected": 5 },
+        { "input": [[1, 2, 3]], "expected": 3 },
+        { "input": [[1, 1, 1]], "expected": 1 }
+      ],
+      "hint": "使用快慢指针：slow 指向'去重后数组'的下一个写入位置，fast 扫描整个数组。当 nums[fast] !== nums[fast - 1] 时（遇到新元素），将 nums[fast] 复制到 nums[slow]，slow++。你可以把这题和移动零对比——slow 和 fast 的角色是相同的！",
+      "solutionPattern": "快慢指针",
+      "relatedProblem": "01-move-zeroes"
+    }
+  ]
+}

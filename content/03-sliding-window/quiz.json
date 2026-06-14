@@ -1,0 +1,120 @@
+{
+  "chapter": "03-sliding-window",
+  "title": "滑动窗口 - 课后测验",
+  "questions": [
+    {
+      "id": "quiz-3-1",
+      "title": "重复的DNA序列",
+      "difficulty": "medium",
+      "leetcode": 187,
+      "description": "DNA序列由一系列缩写为 'A'、'C'、'G' 和 'T' 的核苷酸组成。给定一个字符串 s 表示一个 DNA 序列，返回所有在 DNA 分子中出现不止一次的长度为 10 的序列（子串）。可以按任意顺序返回答案。",
+      "examples": [
+        {
+          "input": "'AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT'",
+          "output": "['AAAAACCCCC', 'CCCCCAAAAA']"
+        },
+        {
+          "input": "'AAAAAAAAAAAAA'",
+          "output": "['AAAAAAAAAA']"
+        }
+      ],
+      "hint": "固定长度为 10 的滑动窗口 + Set 记录已出现的子串。不要每次截取子串（O(n*k) 空间），用 Set 存每个长度为 10 的子串，第二次遇到时加入结果。时间复杂度 O(n)，空间复杂度 O(n)。",
+      "template": "function solution(s) {\n  // 返回所有出现不止一次的长度为10的子串\n}",
+      "testCases": [
+        {
+          "input": ["AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT"],
+          "expected": ["AAAAACCCCC", "CCCCCAAAAA"]
+        },
+        {
+          "input": ["AAAAAAAAAAAAA"],
+          "expected": ["AAAAAAAAAA"]
+        },
+        {
+          "input": ["AAAAAAAAAAA"],
+          "expected": ["AAAAAAAAAA"]
+        }
+      ]
+    },
+    {
+      "id": "quiz-3-2",
+      "title": "替换后的最长重复字符",
+      "difficulty": "medium",
+      "leetcode": 424,
+      "description": "给你一个字符串 s 和一个整数 k。你可以将 s 中的任意字符更改为任意其他大写英文字符，最多执行 k 次。执行上述操作后，返回包含相同字母的最长子串的长度。",
+      "examples": [
+        {
+          "input": "s = 'ABAB', k = 2",
+          "output": "4",
+          "explanation": "将两个 'A' 改为 'B'，或两个 'B' 改为 'A'，得到 'BBBB' 或 'AAAA'。"
+        },
+        {
+          "input": "s = 'AABABBA', k = 1",
+          "output": "4",
+          "explanation": "将中间的一个 'A' 改为 'B'，得到 'AABBBBA'，子串 'BBBB' 长度为 4。"
+        }
+      ],
+      "hint": "变长滑动窗口。核心条件：窗口合法当且仅当 窗口长度 - 窗口内出现最多的字符的频次 <= k。维护一个 maxFreq 表示窗口内最多字符的频次。当 right - left - maxFreq > k 时收缩 left。注意 maxFreq 可以是全局最大值（不需要在收缩时减小），因为 maxFreq 变小不会让窗口更大。时间复杂度 O(n)，空间复杂度 O(26) = O(1)。",
+      "template": "function solution(s, k) {\n  // 返回最多包含相同字母的最长子串长度（最多可替换 k 次）\n}",
+      "testCases": [
+        {
+          "input": ["ABAB", 2],
+          "expected": 4
+        },
+        {
+          "input": ["AABABBA", 1],
+          "expected": 4
+        },
+        {
+          "input": ["AAAA", 2],
+          "expected": 4
+        },
+        {
+          "input": ["ABCDE", 1],
+          "expected": 2
+        }
+      ]
+    },
+    {
+      "id": "quiz-3-3",
+      "title": "长度最小的子数组",
+      "difficulty": "medium",
+      "leetcode": 209,
+      "description": "给定一个含有 n 个正整数的数组和一个正整数 target。找出该数组中满足其总和大于等于 target 的长度最小的连续子数组，并返回其长度。如果不存在符合条件的子数组，返回 0。",
+      "examples": [
+        {
+          "input": "target = 7, nums = [2, 3, 1, 2, 4, 3]",
+          "output": "2",
+          "explanation": "子数组 [4, 3] 是最短的满足 sum >= 7 的子数组。"
+        },
+        {
+          "input": "target = 4, nums = [1, 4, 4]",
+          "output": "1"
+        },
+        {
+          "input": "target = 11, nums = [1, 1, 1, 1, 1, 1, 1, 1]",
+          "output": "0"
+        }
+      ],
+      "hint": "变长滑动窗口。关键：数组元素都是正整数，因此扩大窗口 sum 单调递增，缩小窗口 sum 单调递减——滑动窗口成立。当 sum >= target 时收缩 left 找更短的窗口，记录最小长度。注意：与「和为 K 的子数组」不同，这题要求 >= target 且元素全为正数，所以滑动窗口可行。时间复杂度 O(n)，空间复杂度 O(1)。",
+      "template": "function solution(target, nums) {\n  // 返回 sum >= target 的最短连续子数组的长度\n  // 如果不存在，返回 0\n}",
+      "testCases": [
+        {
+          "input": [7, [2, 3, 1, 2, 4, 3]],
+          "expected": 2
+        },
+        {
+          "input": [4, [1, 4, 4]],
+          "expected": 1
+        },
+        {
+          "input": [11, [1, 1, 1, 1, 1, 1, 1, 1]],
+          "expected": 0
+        },
+        {
+          "input": [15, [1, 2, 3, 4, 5]],
+          "expected": 5
+        }
+      ]
+    }
+  ]
+}
