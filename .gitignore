@@ -1,1 +1,7 @@
 .superpowers/
+.env
+.env.*
+settings.json
+*.pem
+*.key
+credentials.json

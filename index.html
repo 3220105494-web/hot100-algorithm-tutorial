@@ -8,7 +8,7 @@
   <!-- Monaco Editor -->
   <link rel="stylesheet" data-name="vs/editor/editor.main" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/editor/editor.main.css">
   <!-- marked.js for MD rendering -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
   <!-- highlight.js for code blocks -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
   <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
@@ -24,9 +24,7 @@
         </select>
       </div>
       <div class="problem-content" id="problem-content">
-        <p style="color: var(--text-muted); text-align: center; margin-top: 40px;">
-          选择一个题目开始学习
-        </p>
+        <p class="placeholder-text">选择一个题目开始学习</p>
       </div>
     </div>
 
@@ -34,7 +32,7 @@
     <div class="panel panel-center" id="panel-center">
       <div class="topbar">
         <span class="topbar-title" id="current-problem">选择题目</span>
-        <div style="display: flex; gap: 8px; margin-left: auto;">
+        <div class="btn-group">
           <button class="btn btn-reset" onclick="resetCode()">↺ 重置</button>
           <button class="btn btn-run" onclick="runCode()">▶ 运行</button>
           <button class="btn btn-submit" onclick="submitCode()">✓ 提交</button>
@@ -49,9 +47,7 @@
         <span class="topbar-title">📊 结果 & 指导</span>
       </div>
       <div style="padding: 12px;" id="result-area">
-        <p style="color: var(--text-muted); text-align: center; margin-top: 40px;">
-          提交代码后查看测试结果
-        </p>
+        <p class="placeholder-text">提交代码后查看测试结果</p>
       </div>
     </div>
   </div>
@@ -64,5 +60,11 @@
   <script src="assets/js/markdown.js"></script>
   <script src="assets/js/ai-tutor.js"></script>
   <script src="assets/js/app.js"></script>
+  <!-- Stub functions until JS modules load -->
+  <script>
+    function resetCode() { console.log('resetCode: not yet implemented'); }
+    function runCode() { console.log('runCode: not yet implemented'); }
+    function submitCode() { console.log('submitCode: not yet implemented'); }
+  </script>
 </body>
 </html>
