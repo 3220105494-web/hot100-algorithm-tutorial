@@ -1,0 +1,46 @@
+{
+  "chapterId": "15-multi-dp",
+  "title": "多维动态规划 — 章末检验",
+  "passThreshold": 2,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "code",
+      "title": "不同路径 II",
+      "description": "一个 m × n 网格中有障碍物（1 表示障碍，0 表示可通过）。从左上角到右下角，每次只能向右或向下移动，且不能经过障碍物。求不同路径数。",
+      "template": "function solution(obstacleGrid) {\n  // obstacleGrid: 二维数组，1 表示障碍\n  // 返回不同路径数\n}\n",
+      "testCases": [
+        { "input": [[[0,0,0],[0,1,0],[0,0,0]]], "expected": 2 },
+        { "input": [[[0,1],[0,0]]], "expected": 1 },
+        { "input": [[[1]]], "expected": 0 }
+      ],
+      "hint": "在普通不同路径的基础上，如果 obstacleGrid[i][j]=1，则 dp[i][j]=0。注意起点或终点本身可能是障碍物。"
+    },
+    {
+      "id": "q2",
+      "type": "code",
+      "title": "最大正方形",
+      "description": "在一个由 0 和 1 组成的二维矩阵中，找出只包含 1 的最大正方形，返回其面积。",
+      "template": "function solution(matrix) {\n  // matrix: 字符 '0' 或 '1' 组成的二维数组\n  // 返回只包含 '1' 的最大正方形的面积\n}\n",
+      "testCases": [
+        { "input": [[[['1','0','1','0','0'],['1','0','1','1','1'],['1','1','1','1','1'],['1','0','0','1','0']]]], "expected": 4 },
+        { "input": [[[['0','1'],['1','0']]]], "expected": 1 },
+        { "input": [[[['0']]]], "expected": 0 }
+      ],
+      "hint": "dp[i][j] 表示以 (i,j) 为右下角的最大正方形边长。dp[i][j] = min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]) + 1（当 matrix[i][j]='1' 时）。"
+    },
+    {
+      "id": "q3",
+      "type": "code",
+      "title": "两个字符串的删除操作",
+      "description": "给定两个单词 word1 和 word2，每步可以删除任意一个字符串中的一个字符。求使两个字符串相同所需的最少删除步数。",
+      "template": "function solution(word1, word2) {\n  // 返回最少删除步数\n}\n",
+      "testCases": [
+        { "input": ["sea", "eat"], "expected": 2 },
+        { "input": ["leetcode", "etco"], "expected": 4 },
+        { "input": ["a", "b"], "expected": 2 }
+      ],
+      "hint": "最少删除步数 = len1 + len2 - 2 × LCS。等价于求最长公共子序列 LCS，然后删除多余的字符。"
+    }
+  ]
+}

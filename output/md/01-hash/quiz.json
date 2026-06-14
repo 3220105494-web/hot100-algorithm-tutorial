@@ -1,0 +1,44 @@
+{
+  "chapterId": "01-hash",
+  "title": "哈希 — 章末检验",
+  "passThreshold": 2,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "code",
+      "title": "存在重复元素",
+      "description": "给定整数数组，如果任何值出现至少两次则返回 true，否则返回 false。",
+      "template": "function solution(nums) {\n  // 判断是否有重复\n}\n",
+      "testCases": [
+        { "input": [[1,2,3,1]], "expected": true },
+        { "input": [[1,2,3,4]], "expected": false },
+        { "input": [[1,1,1,1]], "expected": true }
+      ],
+      "hint": "想一想 Set 有什么特性？"
+    },
+    {
+      "id": "q2",
+      "type": "code",
+      "title": "两个数组的交集",
+      "description": "给定两个数组，返回它们的交集（结果中的每个元素必须唯一）。",
+      "template": "function solution(nums1, nums2) {\n  // 返回两个数组的交集\n}\n",
+      "testCases": [
+        { "input": [[1,2,2,1], [2,2]], "expected": [2] },
+        { "input": [[4,9,5], [9,4,9,8,4]], "expected": [4,9] }
+      ],
+      "hint": "先用 Set 去重，再检查哪些元素同时存在于两个 Set 中。"
+    },
+    {
+      "id": "q3",
+      "type": "code",
+      "title": "快乐数",
+      "description": "判断一个数是否为快乐数：将数字替换为其各位数字的平方和，重复直到数字变为 1（快乐数）或进入无限循环（非快乐数）。",
+      "template": "function solution(n) {\n  // 判断 n 是否为快乐数\n}\n",
+      "testCases": [
+        { "input": [19], "expected": true },
+        { "input": [2], "expected": false }
+      ],
+      "hint": "无限循环意味着和会重复出现。如何检测重复？"
+    }
+  ]
+}

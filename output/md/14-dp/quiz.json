@@ -1,0 +1,46 @@
+{
+  "chapterId": "14-dp",
+  "title": "动态规划 — 章末检验",
+  "passThreshold": 2,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "code",
+      "title": "打家劫舍 II",
+      "description": "房屋围成一圈（第一个和最后一个相邻），不能偷相邻的房屋。求能偷到的最大金额。",
+      "template": "function solution(nums) {\n  // nums: 每家的金额，围成一圈\n  // 返回能偷到的最大金额\n}\n",
+      "testCases": [
+        { "input": [[2,3,2]], "expected": 3 },
+        { "input": [[1,2,3,1]], "expected": 4 },
+        { "input": [[1,2,3]], "expected": 3 }
+      ],
+      "hint": "环形问题的技巧：拆成两个线性问题。要么不偷第一家（考虑 [1..n-1]），要么不偷最后一家（考虑 [0..n-2]），取两者的最大值。"
+    },
+    {
+      "id": "q2",
+      "type": "code",
+      "title": "零钱兑换 II",
+      "description": "给定不同面额的硬币和一个总金额。计算可以凑成总金额的硬币组合数（完全背包，每种硬币无限个）。",
+      "template": "function solution(amount, coins) {\n  // amount: 目标金额\n  // coins: 硬币面额数组\n  // 返回组合数（不是排列数）\n}\n",
+      "testCases": [
+        { "input": [5, [1,2,5]], "expected": 4 },
+        { "input": [3, [2]], "expected": 0 },
+        { "input": [10, [10]], "expected": 1 }
+      ],
+      "hint": "外层遍历硬币、内层遍历金额（正序），这样可以保证组合顺序（1+2 和 2+1 只算一次）。dp[a] += dp[a - coin]。"
+    },
+    {
+      "id": "q3",
+      "type": "code",
+      "title": "整数拆分",
+      "description": "给定正整数 n，将其拆分为 k 个正整数的和（k >= 2），使这些整数的乘积最大化。返回最大乘积。",
+      "template": "function solution(n) {\n  // n: 正整数，n >= 2\n  // 返回最大乘积\n}\n",
+      "testCases": [
+        { "input": [2], "expected": 1 },
+        { "input": [10], "expected": 36 },
+        { "input": [8], "expected": 18 }
+      ],
+      "hint": "dp[i] 表示 i 拆分后的最大乘积。对于每个 i，枚举所有可能的拆分 j（1 到 i-1）：dp[i] = max(dp[i], j * (i-j), j * dp[i-j])。也可以直接用数学规律：尽可能拆分出更多的 3。"
+    }
+  ]
+}

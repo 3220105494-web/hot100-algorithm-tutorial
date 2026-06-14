@@ -1,0 +1,42 @@
+{
+  "chapterId": "06-linked-list",
+  "title": "链表 — 章末检验",
+  "passThreshold": 2,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "code",
+      "title": "删除链表中的节点",
+      "description": "给定一个单链表中的某个节点（非尾节点），请编写函数删除该节点。你只能访问该节点，无法访问链表的头节点。",
+      "template": "function deleteNode(node) {\n  // node 是要删除的节点（非尾节点）\n  // 原地删除，无返回值\n}\n",
+      "testCases": [
+        { "input": [{val:4,next:{val:5,next:{val:1,next:{val:9,next:null}}}}, {val:5,next:{val:1,next:{val:9,next:null}}}], "expected": {val:4,next:{val:1,next:{val:9,next:null}}} }
+      ],
+      "hint": "你不能删除自己，但你可以把自己变成下一个节点，然后删除下一个节点。"
+    },
+    {
+      "id": "q2",
+      "type": "code",
+      "title": "奇偶链表",
+      "description": "给定单链表的头节点，将所有索引为奇数的节点和索引为偶数的节点分别排在一起（保持原有相对顺序）。注意这里的索引是节点在链表中的位置（从 1 开始），不是节点值。",
+      "template": "function oddEvenList(head) {\n  // 返回重排后的链表头\n}\n",
+      "testCases": [
+        { "input": [{val:1,next:{val:2,next:{val:3,next:{val:4,next:{val:5,next:null}}}}}], "expected": {val:1,next:{val:3,next:{val:5,next:{val:2,next:{val:4,next:null}}}}} },
+        { "input": [{val:2,next:{val:1,next:{val:3,next:{val:5,next:{val:6,next:{val:4,next:{val:7,next:null}}}}}}}], "expected": {val:2,next:{val:3,next:{val:6,next:{val:7,next:{val:1,next:{val:5,next:{val:4,next:null}}}}}}} }
+      ],
+      "hint": "分离成奇数链和偶数链，然后连接。需要维护奇数链的尾和偶数链的头与尾。"
+    },
+    {
+      "id": "q3",
+      "type": "code",
+      "title": "重排链表",
+      "description": "给定单链表 L: L0→L1→...→Ln-1→Ln，将其重排为 L0→Ln→L1→Ln-1→L2→Ln-2→...。不能只修改节点值，必须实际交换节点。",
+      "template": "function reorderList(head) {\n  // 原地重排链表\n}\n",
+      "testCases": [
+        { "input": [{val:1,next:{val:2,next:{val:3,next:{val:4,next:null}}}}], "expected": {val:1,next:{val:4,next:{val:2,next:{val:3,next:null}}}} },
+        { "input": [{val:1,next:{val:2,next:{val:3,next:{val:4,next:{val:5,next:null}}}}}], "expected": {val:1,next:{val:5,next:{val:2,next:{val:4,next:{val:3,next:null}}}} }
+      ],
+      "hint": "三步走：(1) 快慢指针找中点 (2) 反转后半段 (3) 交替合并前后两半。"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "chapterId": "09-backtracking",
+  "title": "回溯 — 章末检验",
+  "passThreshold": 2,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "code",
+      "title": "组合",
+      "description": "给定两个整数 n 和 k，返回 1...n 中所有可能的 k 个数的组合。示例: n=4, k=2 → [[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]",
+      "template": "function solution(n, k) {\n  // 返回所有 k 个数的组合\n}\n",
+      "testCases": [
+        { "input": [4, 2], "expected": [[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]] },
+        { "input": [1, 1], "expected": [[1]] }
+      ],
+      "hint": "使用回溯，从 start 开始选择，递归时传 i+1（不能重复使用同一个数）。当 path.length === k 时收集结果。"
+    },
+    {
+      "id": "q2",
+      "type": "code",
+      "title": "子集 II",
+      "description": "给定可能包含重复元素的整数数组 nums，返回所有不重复的子集。示例: [1,2,2] → [[],[1],[2],[1,2],[2,2],[1,2,2]]",
+      "template": "function solution(nums) {\n  // 返回所有不重复的子集\n}\n",
+      "testCases": [
+        { "input": [[1,2,2]], "expected": [[],[1],[2],[1,2],[2,2],[1,2,2]] },
+        { "input": [[0]], "expected": [[],[0]] }
+      ],
+      "hint": "先排序，然后在回溯时跳过重复元素：if (i > start && nums[i] === nums[i-1]) continue; 每一层递归中每个值只被选择一次。"
+    },
+    {
+      "id": "q3",
+      "type": "code",
+      "title": "N 皇后",
+      "description": "在 n×n 棋盘上放置 n 个皇后，使它们互不攻击。返回所有不同的解（'Q'表示皇后，'.'表示空位）。示例: n=4 → [[\".Q..\",\"...Q\",\"Q...\",\"..Q.\"],[\"..Q.\",\"Q...\",\"...Q\",\".Q..\"]]",
+      "template": "function solution(n) {\n  // 返回所有 N 皇后解\n}\n",
+      "testCases": [
+        { "input": [4], "expected": [[\".Q..\",\"...Q\",\"Q...\",\"..Q.\"],[\"..Q.\",\"Q...\",\"...Q\",\".Q..\"]] },
+        { "input": [1], "expected": [["Q"]] }
+      ],
+      "hint": "回溯逐行放置皇后，用三个 Set 分别记录已被占用的列、主对角线（row+col）和副对角线（row-col）。每一行尝试在未被占用的列放置皇后。"
+    }
+  ]
+}

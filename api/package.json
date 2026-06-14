@@ -1,0 +1,8 @@
+{
+  "name": "hot100-ai-analyzer",
+  "version": "1.0.0",
+  "description": "AI-powered code analysis for Hot100 algorithm teaching system",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0"
+  }
+}

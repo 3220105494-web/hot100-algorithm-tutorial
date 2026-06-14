@@ -1,0 +1,43 @@
+{
+  "chapterId": "12-heap",
+  "title": "堆 — 章末检验",
+  "passThreshold": 2,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "code",
+      "title": "前 K 个高频单词",
+      "description": "给定一个单词列表，返回前 K 个出现次数最多的单词。结果按频率从高到低排序，频率相同时按字母顺序排序。示例: [\"i\",\"love\",\"leetcode\",\"i\",\"love\",\"coding\"], k=2 → [\"i\",\"love\"]",
+      "template": "function solution(words, k) {\n  // 返回前 K 个高频单词\n}\n",
+      "testCases": [
+        { "input": [["i","love","leetcode","i","love","coding"], 2], "expected": ["i","love"] },
+        { "input": [["the","day","is","sunny","the","the","the","sunny","is","is"], 4], "expected": ["the","is","sunny","day"] }
+      ],
+      "hint": "统计频率后用最小堆维护前K个，自定义比较函数：频率优先，频率相同则字母倒序（这样堆顶就是应该被淘汰的）。"
+    },
+    {
+      "id": "q2",
+      "type": "code",
+      "title": "丑数 II",
+      "description": "找到第 n 个丑数。丑数是只包含质因数 2、3 和/或 5 的正整数。1 被视为第一个丑数。示例: n=10 → 12（前10个：1,2,3,4,5,6,8,9,10,12）",
+      "template": "function solution(n) {\n  // 返回第 n 个丑数\n}\n",
+      "testCases": [
+        { "input": [10], "expected": 12 },
+        { "input": [1], "expected": 1 }
+      ],
+      "hint": "用最小堆：从 1 开始，每次取出堆顶作为下一个丑数，然后将堆顶×2、×3、×5 加入堆。用 Set 去重。也可以用三指针动态规划。"
+    },
+    {
+      "id": "q3",
+      "type": "code",
+      "title": "有序矩阵中第 K 小的元素",
+      "description": "给定 n×n 矩阵，每行和每列都按升序排列，找到矩阵中第 K 小的元素。示例: matrix=[[1,5,9],[10,11,13],[12,13,15]], k=8 → 13",
+      "template": "function solution(matrix, k) {\n  // 返回第 K 小的元素\n}\n",
+      "testCases": [
+        { "input": [[[1,5,9],[10,11,13],[12,13,15]], 8], "expected": 13 },
+        { "input": [[[-5]], 1], "expected": -5 }
+      ],
+      "hint": "用最小堆：将每行第一个元素加入堆（存 [value, row, col]），每次弹出最小值，然后将同行的下一个元素入堆。重复 K 次。也可以用值域二分查找。"
+    }
+  ]
+}
