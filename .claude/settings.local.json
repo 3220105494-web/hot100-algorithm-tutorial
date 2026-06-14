@@ -8,7 +8,9 @@
       "mcp__filesystem__read_text_file",
       "Bash(cd \"/c/Users/78428/Desktop/hot100速成\" && find content -name \"*.md\" -o -name \"*.json\" | sort)",
       "Bash(python scripts/build.py)",
-      "Bash(cd \"/c/Users/78428/Desktop/hot100速成\" && python scripts/build.py && echo \"---\" && find content -name \"*.md\" | wc -l && echo \"---\" && ls output/md/ && echo \"---\" && ls output/html/)"
+      "Bash(cd \"/c/Users/78428/Desktop/hot100速成\" && python scripts/build.py && echo \"---\" && find content -name \"*.md\" | wc -l && echo \"---\" && ls output/md/ && echo \"---\" && ls output/html/)",
+      "Bash(cd \"/c/Users/78428/Desktop/hot100速成\" && gh repo create hot100-algorithm-tutorial --public --source=. --remote=origin --push 2>&1)",
+      "Bash(gh api *)"
     ]
   }
 }
